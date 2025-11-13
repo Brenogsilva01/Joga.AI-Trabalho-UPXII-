@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoBack — Recicle e Ganhe</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="nav">
+    <div class="container nav__inner">
+      <a href="#home" class="brand">
+        <span class="brand__logo">♻️</span>
+        <span class="brand__name">EcoBack</span>
+      </a>
+      <nav class="nav__links">
+        <a href="#como">Como funciona</a>
+        <a href="#beneficios">Benefícios</a>
+        <a href="#impacto">Impacto</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav__actions">
+        <a class="btn btn--outline" href="#">Entrar</a>
+        <a class="btn" href="#">Criar conta</a>
+      </div>
+      <button id="menuBtn" class="nav__menu" aria-label="Abrir menu">☰</button>
+    </div>
+    <div id="mobileMenu" class="nav__mobile hidden">
+      <a href="#como" onclick="toggleMenu()">Como funciona</a>
+      <a href="#beneficios" onclick="toggleMenu()">Benefícios</a>
+      <a href="#impacto" onclick="toggleMenu()">Impacto</a>
+      <a href="#faq" onclick="toggleMenu()">FAQ</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="hero">
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <span class="badge">✨ Sistema de coleta seletiva com cashback</span>
+        <h1>Recicle. Ganhe. <span class="fg-emerald">Transforme sua cidade</span>.</h1>
+        <p>
+          A iniciativa EcoBack engaja a comunidade e reduz o volume de resíduos enviados a aterros,
+          integrando educação ambiental, tecnologia e recompensa financeira. Cadastre sua residência,
+          receba notificações de coleta, acumule pontos e resgate recompensas.
+        </p>
+        <div class="hero__cta">
+          <a class="btn" href="#cadastro">Quero participar →</a>
+          <a class="btn btn--outline" href="#parceiros">Quero ser parceiro</a>
+        </div>
+        <div class="hero__trust">
+          <span>✅ Dados protegidos</span>
+          <span>🌿 Impacto real</span>
+          <span>📈 Métricas públicas</span>
+        </div>
+
+        <!-- QR Code -->
+        <div class="qr">
+          <h3>Acesse o site pelo QR Code</h3>
+          <img id="qrImg" src="" alt="QR Code EcoBack" />
+          <p class="qr__link">
+            Escaneie ou <a id="siteLink" href="#" target="_blank" rel="noopener">clique aqui</a> para visitar o site.
+          </p>
+        </div>
+      </div>
+
+      <div class="hero__card">
+        <div class="appcard">
+          <div class="appcard__header">
+            <div class="appcard__icon">📱</div>
+            <div>
+              <p class="muted">Aplicativo EcoBack</p>
+              <h3>Seu hub da reciclagem</h3>
+            </div>
+          </div>
+          <div class="kpis">
+            <div class="kpi"><strong>+30%</strong><span>Redução em aterros</span></div>
+            <div class="kpi"><strong>50%</strong><span>+ Engajamento</span></div>
+            <div class="kpi"><strong>R$ Cashback</strong><span>Recompensas</span></div>
+          </div>
+          <ul class="features">
+            <li>🔔 Notificações de coleta</li>
+            <li>📍 Endereço verificado</li>
+            <li>💰 Pontos viram PIX/Descontos</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Como funciona -->
+  <section id="como" class="section">
+    <div class="container">
+      <h2>Como funciona</h2>
+      <div class="cards">
+        <div class="card">
+          <div class="card__icon">📱</div>
+          <h3>Cadastre sua residência</h3>
+          <p>Crie sua conta, confirme o endereço e receba seu QR Code único.</p>
+        </div>
+        <div class="card">
+          <div class="card__icon">🔔</div>
+          <h3>Receba notificações</h3>
+          <p>Seja avisado com antecedência sobre as coletas programadas.</p>
+        </div>
+        <div class="card">
+          <div class="card__icon">🎁</div>
+          <h3>Ganhe recompensas</h3>
+          <p>O peso dos recicláveis vira pontos para cashback, recargas e descontos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefícios + Form -->
+  <section id="beneficios" class="section">
+    <div class="container grid-2">
+      <div>
+        <h2>Benefícios para você e para a cidade</h2>
+        <ul class="list">
+          <li>✔️ Coleta domiciliar inteligente e agendada</li>
+          <li>✔️ Cashback direto (PIX, recargas, descontos)</li>
+          <li>✔️ Relatórios públicos de impacto e ODS</li>
+          <li>✔️ Gamificação e metas mensais</li>
+        </ul>
+      </div>
+      <div id="cadastro" class="formcard">
+        <h3>Quero me cadastrar</h3>
+        <form id="form">
+          <label>Nome<input id="name" placeholder="Seu nome" /></label>
+          <label>E-mail<input id="email" type="email" placeholder="email@exemplo.com" /></label>
+          <label>Endereço<input id="address" placeholder="Rua, nº, bairro" /></label>
+          <label>Observações<textarea id="notes" placeholder="(opcional)"></textarea></label>
+          <button class="btn" type="submit">Cadastrar e receber QR Code</button>
+          <p id="ok" class="msg msg--ok hidden">Cadastro enviado! Você receberá seu QR Code por e-mail.</p>
+          <p id="err" class="msg msg--err hidden"></p>
+          <p class="muted">*Seus dados serão usados somente para contato e geração do QR Code.</p>
+          <p class="muted tiny">API: <span id="apiSpan"></span>/api/registrations</span></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Impacto -->
+  <section id="impacto" class="impact">
+    <div class="container impact__grid">
+      <div class="impact__kpi"><strong>+30%</strong><span>menos resíduos em aterros</span></div>
+      <div class="impact__kpi"><strong>50%</strong><span>+ engajamento comunitário</span></div>
+      <div class="impact__kpi"><strong>100%</strong><span>rastreabilidade por QR Code</span></div>
+      <div class="impact__kpi"><strong>24/7</strong><span>indicadores públicos</span></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section">
+    <div class="container">
+      <h2>Perguntas frequentes</h2>
+      <details class="faq"><summary>Como funciona o cashback?</summary><p>O peso dos recicláveis coletados gera pontos que podem ser convertidos em PIX, recargas e descontos.</p></details>
+      <details class="faq"><summary>Preciso separar o lixo?</summary><p>Sim, por tipo: papel/papelão, plástico, metal e vidro.</p></details>
+      <details class="faq"><summary>Quem realiza a coleta?</summary><p>Prefeituras e cooperativas parceiras. Você recebe alertas com antecedência.</p></details>
+      <details class="faq"><summary>Meus dados são seguros?</summary><p>Usamos HTTPS e compartilhamos apenas métricas agregadas de impacto.</p></details>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <div class="brand brand--footer"><span class="brand__logo">♻️</span> EcoBack</div>
+        <p class="muted">Reciclar é bom para o planeta — e agora também para o seu bolso.</p>
+      </div>
+      <div>
+        <p class="footertitle">Contatos</p>
+        <ul class="muted">
+          <li>E-mail: contato@ecoback.app</li>
+          <li>Parcerias: parceiros@ecoback.app</li>
+          <li>Imprensa: press@ecoback.app</li>
+        </ul>
+      </div>
+      <div>
+        <p class="footertitle">Começar</p>
+        <ul class="muted">
+          <li><a href="#como">Como funciona</a></li>
+          <li><a href="#beneficios">Benefícios</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container copy">© <span id="year"></span> EcoBack. Todos os direitos reservados.</div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
